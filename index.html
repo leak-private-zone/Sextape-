@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm your age</title>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { font-family:Outfit, sans-serif; color:#fff; background:#07130f; display:flex; flex-direction:column; overflow:hidden; }
+  #fond { position:fixed; inset:0; background:center/cover no-repeat; z-index:-2; animation:zoom 18s ease-in-out infinite alternate; }
+  body::after { content:""; position:fixed; inset:0; background:rgba(3,12,9,.6); z-index:-1; }
+  @keyframes zoom { to { transform:scale(1.12); } }
+
+  .bande { overflow:hidden; white-space:nowrap; background:#000; border-block:3px solid #143d2a; padding:10px 0; }
+  .bande span { display:inline-block; padding-left:100%; font:900 28px Doto, monospace; color:#39ff88; text-shadow:0 0 8px #39ff88; animation:defile 12s linear infinite; }
+  @keyframes defile { to { transform:translateX(-100%); } }
+
+  main { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; gap:16px; }
+  h1 { font-size:clamp(2rem, 9vw, 3.5rem); line-height:1.1; }
+  .btn { width:100%; max-width:320px; padding:18px; border-radius:50px; font:700 1.15rem Outfit, sans-serif; text-decoration:none; cursor:pointer; }
+  .oui { background:#39ff88; color:#04150c; border:0; animation:pulse 1.4s ease-in-out infinite; }
+  .non { background:transparent; color:#fff; border:2px solid #fff8; }
+  @keyframes pulse { 50% { transform:scale(1.05); box-shadow:0 0 28px #39ff88; } }
+</style>
+</head>
+<body>
+<div id="fond"></div>
+<div class="bande"><span id="texte"></span></div>
+
+<main>
+  <h1 id="titre">Are you 18 or older?</h1>
+  <a class="btn oui" id="oui" href="#">Yes, open the link</a>
+  <button class="btn non" id="non">No</button>
+</main>
+
+<script>
+  /* ===== MODIFIEZ SEULEMENT CES 3 LIGNES ===== */
+  const MON_LIEN  = "https://uplcm.com/4/9384382";
+  const MON_IMAGE = "https://cdni.pornpics.com/1280/5/194/28725351/28725351_002_f0a8.jpg";
+  const MON_TEXTE = "★ Welcome ★ Your link is ready ★ Confirm your age to continue ★";
+  /* =========================================== */
+
+  document.getElementById("fond").style.backgroundImage = `url("${MON_IMAGE}")`;
+  document.getElementById("texte").textContent = MON_TEXTE;
+  document.getElementById("oui").href = MON_LIEN;
+
+  document.getElementById("non").onclick = () => {
+    document.getElementById("titre").textContent = "Sorry, adults only";
+    ["oui", "non"].forEach(id => document.getElementById(id).style.display = "none");
+  };
+</script>
+</body>
+</html>
